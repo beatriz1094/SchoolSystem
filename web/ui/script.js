@@ -68,17 +68,29 @@ function configurarModais(usuario) {
   const formTurma = document.getElementById("formTurma");
   const btnFecharTurma = modalTurma.querySelector(".close");
 
+  // Abrir modal para criar nova turma
+  const btnCadastrarTurma = document.getElementById("btnCadastrarTurma");
+  if (btnCadastrarTurma) {
+    btnCadastrarTurma.onclick = () => {
+      // garante modo 'criar' (sem id) e limpa o formulário
+      delete formTurma.dataset.id;
+      formTurma.reset();
+      modalTurma.style.display = "block";
+    };
+  }
+
   btnFecharTurma.onclick = () => {
     modalTurma.style.display = "none";
     formTurma.reset();
   };
 
-  window.onclick = (event) => {
+  // fecha modal quando clicar fora (não sobrescreve outros handlers)
+  window.addEventListener('click', (event) => {
     if (event.target === modalTurma) {
       modalTurma.style.display = "none";
       formTurma.reset();
     }
-  };
+  });
 
   formTurma.onsubmit = async (e) => {
     e.preventDefault();
@@ -133,13 +145,13 @@ function configurarModais(usuario) {
     turmaAtualId = null;
   };
 
-  window.onclick = (event) => {
+  window.addEventListener('click', (event) => {
     if (event.target === modalAtividade) {
       modalAtividade.style.display = "none";
       formAtividade.reset();
       turmaAtualId = null;
     }
-  };
+  });
 
   formAtividade.onsubmit = async (e) => {
     e.preventDefault();

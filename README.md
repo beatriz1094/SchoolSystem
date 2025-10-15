@@ -1,6 +1,11 @@
 ## Gerenciador de Turmas e Atividades
 Gerenciador de Turmas e Atividades com usuario Professor e Aluno, Professor com certas permissões e Aluno tambem
 
+### MerDer
+![diagrama](./docs/diagrama.png)
+### Diagrama de Casos de Uso
+![uml](./docs/uml.png)
+
 ## Como testar 
 1. Configure o ambiente de desenvolvimento com as seguintes ferramentas.
 
@@ -41,7 +46,7 @@ npx prisma init --datasource-provider mysql
 - Apos colocar os comandos em ordem no CMD crie um pasta chamada .env (caso os comandos dados ja tenham criado não será necessario)
 
 ```bash
-DATABASE_URL="mysql://root@localhost:3306/techman?schema=public&timezone=UTC"
+DATABASE_URL="mysql://root@localhost:3306/schoolapi?schema=public&timezone=UTC"
 ```
 
 - Faremos a migração do banco de dados para o MySQL através do comando a seguir no terminal
@@ -56,4 +61,4 @@ npx prisma migrate dev --name init
 git config --global user.email "seu-email@exemplo.com"
 ```
 
-#### Desenvolvido por Pedro Duarte
+#### Desenvolvido por Willian e Beatriz
